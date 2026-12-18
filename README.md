@@ -1,16 +1,25 @@
 # LeetCode solutions
 
-A personal collection of algorithm solutions: 155 numbered files in the repository root covering 150 LeetCode problems, written mostly in Python (150 files), with a few in Rust (4) and Go (1). The [`algorithm/`](algorithm) folder holds four more standalone Python practice scripts (largest rectangle in a histogram, longest substring without repeating characters, Manacher's algorithm, and a "no three identical characters in a row" string builder) that don't follow the numbered naming.
+Personal algorithm practice: 155 solution files for 150 LeetCode problems, mostly Python (150 files), plus Rust (4) and Go (1). These are learning notes, not a library, and not every solution has been re-verified.
 
-Each root file is a standalone solution named after the problem it solves, starting with the LeetCode problem number (for example `1.two-sum.py`, `100.same-tree.rs`). They are learning references, not a packaged library. The [problem index](#problem-index) below lists every problem with its solution files.
+## Layout
 
-## Running a solution
+- Root: one file per solution, named `<number>.<slug>.<ext>` (for example `1.two-sum.py`). Python files carry the `@lc` header of the VS Code LeetCode extension.
+- `algorithm/`: four standalone Python practice scripts outside the numbered set.
+- `scripts/readme_index.py`: regenerates the problem index below.
 
-There is no shared test runner or build setup. The numbered Python files carry the `@lc` header used by the VS Code LeetCode extension, so they can be submitted from the editor; otherwise paste the code between `@lc code=start` and `@lc code=end` into the LeetCode editor for that problem. Some headers copy the problem's multi-line test example without a leading `#`, so those files don't run as plain Python scripts even though the solution code itself is valid. Rust and Go files are LeetCode-style snippets and need your own harness to run locally.
+## Usage
 
-Four Python files are unsolved editor stubs with an empty method body: `76.minimum-window-substring.py`, `101.symmetric-tree.py`, `146.lru-cache.py` and `1782.count-pairs-of-nodes.py`.
+There is no build or test runner. Submit a file from the VS Code LeetCode extension, or paste the code between `@lc code=start` and `@lc code=end` into the LeetCode editor. Rust and Go files are snippets that need your own harness.
 
-The number of files does not mean every solution has been re-verified; check a solution against its problem before relying on it.
+Four files are still empty stubs: `76.minimum-window-substring.py`, `101.symmetric-tree.py`, `146.lru-cache.py`, `1782.count-pairs-of-nodes.py`.
+
+After adding a solution, refresh the index:
+
+```sh
+python3 scripts/readme_index.py
+python3 scripts/readme_index.py --check   # exits 1 if the index is stale
+```
 
 ## Problem index
 
